@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연산 어드벤처 테마파크 | 초등 수학 학습</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <!-- Hero / Home Screen -->
+        <main id="home-screen" class="screen active">
+            <nav class="top-nav">
+                <div class="logo">🎢 Math Park</div>
+                <button id="hall-of-fame-btn" class="glass-btn"><i data-lucide="trophy"></i> 명예의 전당</button>
+            </nav>
+
+            <header class="hero-section">
+                <div class="emoji-float">🎡</div>
+                <h1 class="main-title">연산 어드벤처 <span>테마파크</span></h1>
+                <p class="subtitle">수학 마법사와 함께 떠나는 신비로운 연산 모험! 🚀</p>
+                
+                <!-- Hall of Fame Preview -->
+                <div class="hall-of-fame-preview">
+                    <h3>🏆 명예의 전당 (TOP 3)</h3>
+                    <div id="home-rankings" class="mini-rank-list">
+                        <!-- Top 3 rankings will be injected here -->
+                    </div>
+                </div>
+
+                <div class="wizard-box">
+                    <div class="wizard-emoji">🧙‍♂️</div>
+                    <p class="wizard-msg">"틀려도 괜찮아! 너의 속도대로 천천히 나아가면 정복할 수 있어!"</p>
+                </div>
+            </header>
+
+            <section class="island-grid">
+                <!-- Island 1 -->
+                <div class="island-card orange" onclick="app.switchToIsland(1)">
+                    <div class="island-icon">🏝️</div>
+                    <h2>곱셈구구섬</h2>
+                    <p>기초부터 탄탄히! 묶어 세기부터 타임 챌린지까지</p>
+                    <div class="island-meta">
+                        <span class="badge">4단계</span>
+                        <span class="difficulty">초급-중급</span>
+                    </div>
+                </div>
+
+                <!-- Island 2 -->
+                <div class="island-card green" onclick="app.switchToIsland(2)">
+                    <div class="island-icon">🎯</div>
+                    <h2>나눗셈 게임섬</h2>
+                    <p>공평한 나눔과 덜어내기, 사탕 나누기 대작전!</p>
+                    <div class="island-meta">
+                        <span class="badge">5단계</span>
+                        <span class="difficulty">중급</span>
+                    </div>
+                </div>
+
+                <!-- Island 3 -->
+                <div class="island-card blue" onclick="app.switchToIsland(3)">
+                    <div class="island-icon">✨</div>
+                    <h2>곱셈 마법섬</h2>
+                    <p>(두 자리)×(한 자리) 올림 마법을 마스터하세요!</p>
+                    <div class="island-meta">
+                        <span class="badge">8단계</span>
+                        <span class="difficulty">고급</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Island Screen -->
+        <section id="island-screen" class="screen">
+            <div class="container">
+                <nav class="inner-nav">
+                    <button class="back-btn" onclick="app.goHome()"><i data-lucide="arrow-left"></i> 테마파크로</button>
+                </nav>
+                <header class="island-header">
+                    <div id="island-icon-display" class="island-icon-large"></div>
+                    <h2 id="island-name-display"></h2>
+                </header>
+                <div id="stage-list" class="stage-container"></div>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <div class="game-layout">
+                <nav class="game-nav">
+                    <button class="back-btn" id="game-back-btn"><i data-lucide="chevron-left"></i> 뒤로</button>
+                    <div class="game-info">
+                        <span id="game-title"></span>
+                        <span id="difficulty-badge" class="badge">보통</span>
+                    </div>
+                    <div class="timer-box" id="timer-display" style="display: none;">
+                        <i data-lucide="clock"></i> <span id="time-left">120</span>s
+                    </div>
+                    <button class="smart-hint-btn" id="hint-btn-top" onclick="app.showHint()">
+                        <span class="bulb-icon">💡</span>
+                        <span class="btn-label">도움말</span>
+                    </button>
+                </nav>
+
+                <div class="game-progress">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="score-info">점수: <span id="current-score">0</span></div>
+                </div>
+
+                <div id="game-activity" class="game-activity">
+                    <!-- Table Selection (Stage 2) -->
+                    <div id="table-selection" class="selection-container" style="display: none;">
+                        <h3>학습할 단을 선택하세요!</h3>
+                        <div class="selection-grid">
+                            <button onclick="app.setTable(2)">2단</button>
+                            <button onclick="app.setTable(3)">3단</button>
+                            <button onclick="app.setTable(4)">4단</button>
+                            <button onclick="app.setTable(5)">5단</button>
+                            <button onclick="app.setTable(6)">6단</button>
+                            <button onclick="app.setTable(7)">7단</button>
+                            <button onclick="app.setTable(8)">8단</button>
+                            <button onclick="app.setTable(9)">9단</button>
+                        </div>
+                    </div>
+
+                    <!-- Level 4 Challenge Selection -->
+                    <!-- Level 4 Challenge Selection -->
+                    <div id="challenge-selection" class="selection-container" style="display: none;">
+                        <h3>⚡ 시간 제한 챌린지</h3>
+                        <p class="mode-intro">나에게 맞는 모드를 선택해요!</p>
+                        <div class="mode-cards">
+                            <div class="mode-card normal-card" onclick="app.showChallengeInfo('normal')">
+                                <div class="mode-icon">🌟</div>
+                                <div class="mode-name">보통</div>
+                                <div class="mode-time">120초</div>
+                                <ul class="mode-desc">
+                                    <li>⏱ 2분의 여유로운 시간</li>
+                                    <li>📊 2, 5단 위주 출제</li>
+                                    <li>💡 힌트 제공</li>
+                                </ul>
+                                <button class="mode-select-btn normal-btn">설명 보기</button>
+                            </div>
+                            <div class="mode-card hard-card" onclick="app.showChallengeInfo('hard')">
+                                <div class="mode-icon">🔥</div>
+                                <div class="mode-name">도전</div>
+                                <div class="mode-time">90초</div>
+                                <ul class="mode-desc">
+                                    <li>⏱ 1분 30초의 빠른 시간</li>
+                                    <li>😰 전체 단 무작위</li>
+                                    <li>🚫 방해 요소 등장!</li>
+                                </ul>
+                                <button class="mode-select-btn hard-btn">설명 보기</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Dungeon Monster -->
+                    <div id="dungeon-area" class="dungeon-area" style="display: none;">
+                        <div id="monster-container" class="monster-container">
+                            <div class="monster-hp-bar"><div id="monster-hp" class="hp-fill"></div></div>
+                            <div id="monster-sprite" class="monster-sprite">👾</div>
+                        </div>
+                    </div>
+
+                    <!-- Game content will be injected here -->
+                    <div id="quiz-area"></div>
+
+                    <!-- Distraction Overlay -->
+                    <div id="distraction-overlay" class="distraction-overlay"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modals -->
+        
+        <!-- Challenge Detailed Info Modal -->
+        <div id="challenge-modal-overlay" class="modal-overlay">
+            <div id="challenge-modal" class="challenge-modal-content">
+                <div class="modal-header">
+                    <h2>난이도 안내</h2>
+                    <button class="modal-close-icon" onclick="ui.closeChallengeModal()">✕</button>
+                </div>
+                <div class="challenge-modal-body">
+                    <div id="modal-mode-icon" class="modal-mode-icon">⭐</div>
+                    <h3 id="modal-mode-title" class="modal-mode-title">보통 난이도</h3>
+                    <div id="modal-mode-desc" class="challenge-details-box">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+                <button id="modal-start-btn" class="challenge-start-btn">시작하기! 🚀</button>
+            </div>
+        </div>
+
+        <div id="modal-overlay" class="modal-overlay">
+            <!-- Ranking Modal -->
+            <div id="ranking-modal" class="modal">
+                <h3>🏆 명예의 전당</h3>
+                <div id="rankings-content" class="rank-list"></div>
+                <button class="close-btn" onclick="ui.closeModal()">닫기</button>
+            </div>
+
+            <!-- Hint Modal -->
+            <div id="hint-modal" class="modal">
+                <div class="modal-icon">🪄</div>
+                <h3>마법의 힌트</h3>
+                <div id="hint-text" class="modal-body"></div>
+                <div class="modal-footer">
+                    <button class="close-btn" onclick="ui.closeModal()">알았어요!</button>
+                </div>
+            </div>
+
+            <!-- Correct Modal -->
+            <div id="correct-modal" class="modal success">
+                <div class="confetti-holder" id="confetti-container"></div>
+                <div class="modal-icon">🎉</div>
+                <h3 id="correct-msg">정답이에요!</h3>
+                <div id="explanation-box" class="explanation"></div>
+                <div class="modal-footer">
+                    <button class="next-btn" onclick="app.nextProblem()">다음 문제로</button>
+                </div>
+            </div>
+
+            <!-- Result Modal -->
+            <div id="result-modal" class="modal result">
+                <div class="modal-icon">🏆</div>
+                <h3>미션 대성공!</h3>
+                <p id="result-text"></p>
+                <div class="result-actions">
+                    <button class="primary-btn" onclick="app.saveResult()">기록 등록하기</button>
+                    <button class="secondary-btn" onclick="app.goHome()">테마파크로</button>
+                </div>
+            </div>
+
+            <!-- Name Input Modal -->
+            <div id="name-modal" class="modal name-input">
+                <h3>새로운 기록!</h3>
+                <p>명예의 전당에 올릴 이름을 적어주세요.</p>
+                <input type="text" id="player-name" placeholder="이름 (최대 10자)" maxlength="10">
+                <button class="primary-btn" onclick="app.submitScore()">등록하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
